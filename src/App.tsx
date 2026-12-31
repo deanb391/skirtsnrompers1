@@ -837,16 +837,6 @@ export default function App() {
           <a href="#" className="text-xs text-on-surface-variant hover:text-secondary-brand transition-colors">Privacy Policy</a>
           <a href="#" className="text-xs text-on-surface-variant hover:text-secondary-brand transition-colors">Terms of Service</a>
           <a href="#" className="text-xs text-on-surface-variant hover:text-secondary-brand transition-colors">F.A.Q.</a>
-          <a
-            href="/admin"
-            onClick={(e) => {
-              e.preventDefault();
-              navigate("/admin");
-            }}
-            className="text-xs text-on-surface-variant/60 hover:text-primary-brand transition-colors"
-          >
-            Admin
-          </a>
         </div>
 
         {/* Action Column */}
