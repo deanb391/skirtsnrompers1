@@ -5,13 +5,69 @@ import {
   Instagram, Star, MessageCircle, AlertCircle, ShoppingCart as CartIcon,
   HelpCircle, Sparkle, Diamond
 } from "lucide-react";
-import { PRODUCTS, STYLING_PERSONAS } from "./data";
-import { Product, CartItem } from "./types";
+import { STYLING_PERSONAS } from "./data";
+import { Product, CartItem, StoreSection } from "./types";
+import { fetchSections } from "./lib/api";
 import ShoppingCart from "./components/ShoppingCart";
 import StyleQuizModal from "./components/StyleQuizModal";
 import ProductQuickView from "./components/ProductQuickView";
+import AdminRoute from "./components/admin/AdminRoute";
+import { CategoryTabsSkeleton, ProductGridSkeleton } from "./components/Skeletons";
 
 export default function App() {
+  // Simple SPA route check for hidden /admin section
+  const [pathname, setPathname] = React.useState(() =>
+    typeof window !== "undefined" ? window.location.pathname : "/"
+  );
+
+  React.useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const navigate = React.useCallback((to: string) => {
+    if (typeof window !== "undefined" && window.location.pathname !== to) {
+      window.history.pushState({}, "", to);
+      setPathname(to);
+      window.scrollTo({ top: 0 });
+    }
+  }, []);
+
+  const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+
+  // Live catalog state fetched from backend
+  const [sections, setSections] = React.useState<StoreSection[]>([]);
+  const [isCatalogLoading, setIsCatalogLoading] = React.useState(true);
+  const [catalogError, setCatalogError] = React.useState<string | null>(null);
+
+  const loadCatalog = React.useCallback(async () => {
+    setIsCatalogLoading(true);
+    setCatalogError(null);
+    try {
+      const data = await fetchSections();
+      setSections(data);
+    } catch (err: any) {
+      setCatalogError(err?.message || "Unable to load products.");
+    } finally {
+      setIsCatalogLoading(false);
+    }
+  }, []);
+
+  React.useEffect(() => {
+    if (!isAdminRoute) {
+      void loadCatalog();
+    }
+  }, [isAdminRoute, loadCatalog]);
+
+  const allProducts = React.useMemo(
+    () =>
+      sections
+        .flatMap((s) => s.products)
+        .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
+    [sections]
+  );
+
   // Shopping Cart & Modals State
   const [cartItems, setCartItems] = React.useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = React.useState(false);
@@ -19,7 +75,7 @@ export default function App() {
   const [quickViewProduct, setQuickViewProduct] = React.useState<Product | null>(null);
 
   // Home Screen State
-  const [activeTab, setActiveTab] = React.useState<"all" | "baby" | "kids" | "educational" | "dolls" | "accessories">("all");
+  const [activeTab, setActiveTab] = React.useState<string>("all");
   const [activePersonaId, setActivePersonaId] = React.useState<"creative" | "elegant" | "adventurous" | "confident">("creative");
   const [favorites, setFavorites] = React.useState<string[]>([]);
   const [newsletterEmail, setNewsletterEmail] = React.useState("");
@@ -29,6 +85,11 @@ export default function App() {
   const [notification, setNotification] = React.useState<string | null>(
     ""
   );
+
+  // Hidden Admin Section
+  if (isAdminRoute) {
+    return <AdminRoute onBackToStore={() => navigate("/")} />;
+  }
 
   // Cart Handlers
   const handleAddToCart = (product: Product, size: string, color: string) => {
@@ -100,8 +161,8 @@ export default function App() {
 
   // Filtered Products
   const filteredProducts = activeTab === "all"
-    ? PRODUCTS
-    : PRODUCTS.filter(p => p.category === activeTab);
+    ? allProducts
+    : allProducts.filter((p) => (p.sectionSlug || p.category) === activeTab);
 
   const activePersonaDetail = STYLING_PERSONAS.find(p => p.id === activePersonaId)!;
 
@@ -199,7 +260,7 @@ export default function App() {
           </div>
 
           <h1 className="font-quicksand font-bold text-4xl md:text-5xl lg:text-6xl text-on-surface leading-[1.1]">
-            Raising Smart, <span className="text-primary-brand relative inline-block">Stylish<svg className="absolute -bottom-3 left-0 w-full h-3 text-secondary-fixed" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q 50 15 100 5" fill="none" stroke="currentColor" strokeWidth="5"></path></svg></span> & Successful Kids Through Fashion, Education & Intention
+            Raising Smart, <span className="text-primary-brand relative inline-block">Stylish<svg className="absolute -bottom-3 left-0 w-full h-3 text-secondary-fixed" preserveAspectRatio="none" viewBox="0 0 100 10"><path d="M0 5 Q 50 15 100 5" fill="none" stroke="currentColor" strokeWidth="5"></path></svg></span> &amp; Successful Kids Through Fashion, Education &amp; Intention
           </h1>
 
           <p className="text-sm md:text-base text-on-surface-variant max-w-xl leading-relaxed">
@@ -226,16 +287,14 @@ export default function App() {
         {/* Right Collage Frame */}
         <div className="lg:col-span-5 relative h-[380px] md:h-[480px] w-full rounded-3xl overflow-visible z-10 flex items-center justify-center pt-6 lg:pt-0">
           {/* Collage Frame Image Background */}
-         <div
-  className="absolute -inset-x-4 inset-y-2 rounded-[2.5rem] shadow-xl rotate-[3deg] hover:rotate-0 transition-transform duration-500 border-4 border-white overflow-hidden"
->
-  <img
-    src="https://d22d06tte8psea.cloudfront.net/contributors/6383c63f-cfa1-4996-a4cd-7bff926b5b8f.jpg"
-    alt="Kids fashion"
-    className="w-full h-full object-cover object-center"
-    referrerPolicy="no-referrer"
-  />
-</div>
+          <div className="absolute -inset-x-4 inset-y-2 rounded-[2.5rem] shadow-xl rotate-[3deg] hover:rotate-0 transition-transform duration-500 border-4 border-white overflow-hidden">
+            <img
+              src="https://d22d06tte8psea.cloudfront.net/contributors/6383c63f-cfa1-4996-a4cd-7bff926b5b8f.jpg"
+              alt="Kids fashion"
+              className="w-full h-full object-cover object-center"
+              referrerPolicy="no-referrer"
+            />
+          </div>
           {/* Floating dynamic tags as stickers */}
           <div className="absolute top-8 -left-2 bg-secondary-fixed text-on-secondary-fixed font-bold text-xs px-4 py-1.5 rounded-full rotate-[-12deg] shadow-lg sticker-hover z-20 border-2 border-white">
             🌸 New In!
@@ -456,22 +515,52 @@ export default function App() {
         </div>
 
         {/* Tab Selection */}
-        <div className="flex flex-wrap justify-center gap-2 mt-8 mb-12">
-          {(["all", "baby", "kids", "educational", "dolls", "accessories"] as const).map((cat) => (
+        {isCatalogLoading ? (
+          <CategoryTabsSkeleton />
+        ) : (
+          <div className="flex flex-wrap justify-center gap-2 mt-8 mb-12">
             <button
-              key={cat}
-              onClick={() => setActiveTab(cat)}
-              className={`px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all ${activeTab === cat
+              onClick={() => setActiveTab("all")}
+              className={`px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all ${activeTab === "all"
                   ? "bg-primary-brand text-white shadow-md active:scale-95"
                   : "bg-surface-container-low text-on-surface hover:bg-surface-container-high border border-surface-dim"
                 }`}
             >
-              {cat === 'all' ? 'All Products' : cat}
+              All Products
             </button>
-          ))}
-        </div>
+            {sections.map((section) => (
+              <button
+                key={section.slug}
+                onClick={() => setActiveTab(section.slug)}
+                className={`px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase transition-all ${activeTab === section.slug
+                    ? "bg-primary-brand text-white shadow-md active:scale-95"
+                    : "bg-surface-container-low text-on-surface hover:bg-surface-container-high border border-surface-dim"
+                  }`}
+              >
+                {section.title}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Dynamic Clothes Grid */}
+        {isCatalogLoading ? (
+          <ProductGridSkeleton count={8} />
+        ) : catalogError ? (
+          <div className="bg-surface-container-lowest rounded-[2rem] border border-surface-dim/75 p-10 max-w-md mx-auto card-shadow space-y-3">
+            <p className="text-sm font-medium text-on-surface">{catalogError}</p>
+            <button
+              onClick={() => void loadCatalog()}
+              className="px-6 py-2.5 rounded-full bg-primary-brand text-white text-xs font-bold hover:bg-primary-container-brand transition-colors"
+            >
+              Retry
+            </button>
+          </div>
+        ) : filteredProducts.length === 0 ? (
+          <div className="bg-surface-container-lowest rounded-[2rem] border border-surface-dim/75 p-10 max-w-md mx-auto card-shadow">
+            <p className="text-sm text-on-surface-variant">No products in this section yet.</p>
+          </div>
+        ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredProducts.map((p) => {
             const isFav = favorites.includes(p.id);
@@ -544,6 +633,7 @@ export default function App() {
             );
           })}
         </div>
+        )}
       </section>
 
       {/* 6. INTERACTIVE STYLING SERVICES SECTION */}
@@ -700,7 +790,7 @@ export default function App() {
       </section>
 
       {/* FOOTER */}
-      <footer id="contact" className="bg-surface-container dark:bg-inverse-surface w-full px-6 py-16 flex flex-col md:flex-row justify-between items-start gap-10 rounded-t-[3rem] mt-24">
+      <footer id="contact" className="bg-surface-container w-full px-6 py-16 flex flex-col md:flex-row justify-between items-start gap-10 rounded-t-[3rem] mt-24">
 
         {/* Brand context info */}
         <div className="space-y-4 max-w-sm text-left">
@@ -747,6 +837,16 @@ export default function App() {
           <a href="#" className="text-xs text-on-surface-variant hover:text-secondary-brand transition-colors">Privacy Policy</a>
           <a href="#" className="text-xs text-on-surface-variant hover:text-secondary-brand transition-colors">Terms of Service</a>
           <a href="#" className="text-xs text-on-surface-variant hover:text-secondary-brand transition-colors">F.A.Q.</a>
+          <a
+            href="/admin"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/admin");
+            }}
+            className="text-xs text-on-surface-variant/60 hover:text-primary-brand transition-colors"
+          >
+            Admin
+          </a>
         </div>
 
         {/* Action Column */}
@@ -774,6 +874,7 @@ export default function App() {
         isOpen={isQuizOpen}
         onClose={() => setIsQuizOpen(false)}
         onAddProductToCart={handleAddToCart}
+        products={allProducts}
       />
 
       {/* Dynamic Shopping Basket slide-over drawer */}

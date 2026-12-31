@@ -2,12 +2,29 @@ export interface Product {
   id: string;
   name: string;
   price: number;
-  category: "baby" | "kids" | "educational" | "dolls" | "accessories";
+  category: string;
+  sectionSlug?: string;
   imageUrl: string;
   description: string;
   colors: string[];
   sizes: string[];
   isOrganic?: boolean;
+  sortOrder?: number;
+}
+
+export interface StoreSection {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle?: string | null;
+  sortOrder: number;
+  products: Product[];
+}
+
+export interface AdminUser {
+  id: string;
+  email: string;
+  name?: string | null;
 }
 
 export interface StylingPersona {

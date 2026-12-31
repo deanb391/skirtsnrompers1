@@ -33,7 +33,7 @@ export default function ProductQuickView({
       />
 
       {/* Card */}
-      <div className="relative w-full max-w-xl bg-surface-container-lowest rounded-[2rem] shadow-2xl overflow-hidden border border-surface-dim z-10 grid grid-cols-1 md:grid-cols-2 max-h-[90vh]">
+      <div className="relative w-full max-w-2xl bg-surface-container-lowest rounded-[2rem] shadow-2xl overflow-hidden border border-surface-dim z-10 grid grid-cols-1 md:grid-cols-2 max-h-[90vh]">
         {/* Close */}
         <button
           onClick={onClose}
@@ -58,7 +58,7 @@ export default function ProductQuickView({
         </div>
 
         {/* Product Details */}
-        <div className="p-6 md:p-8 flex flex-col justify-between overflow-y-auto max-h-[45vh] md:max-h-none">
+        <div className="p-6 md:p-8 flex flex-col justify-between overflow-y-auto overflow-x-hidden max-h-[45vh] md:max-h-none min-w-0">
           <div className="space-y-4">
             <div>
               <span className="text-secondary-brand font-bold text-[10px] uppercase tracking-wider">
@@ -125,9 +125,9 @@ export default function ProductQuickView({
                   const text = `Hello! I'd like to inquire about the ${product.name}${selectedSize ? ` (Size: ${selectedSize})` : ''}${selectedColor ? ` (Color: ${selectedColor})` : ''}. 🌸`;
                   window.open(`https://wa.me/2349076596980?text=${encodeURIComponent(text)}`, "_blank");
                 }}
-                className="flex-1 bg-secondary-brand hover:bg-secondary-container text-white py-3 rounded-full font-bold text-xs shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+                className="flex-1 min-w-0 bg-secondary-brand hover:bg-secondary-container text-white px-4 sm:px-5 py-3 rounded-full font-bold text-xs shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>Message via WhatsApp</span>
               </button>
               <button

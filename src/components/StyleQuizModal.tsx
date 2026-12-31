@@ -26,12 +26,14 @@ interface StyleQuizModalProps {
   isOpen: boolean;
   onClose: () => void;
   onAddProductToCart: (product: Product, size: string, color: string) => void;
+  products?: Product[];
 }
 
 export default function StyleQuizModal({
   isOpen,
   onClose,
-  onAddProductToCart
+  onAddProductToCart,
+  products
 }: StyleQuizModalProps) {
   const [currentStep, setCurrentStep] = React.useState<"intro" | number | "form" | "result">("intro");
   const [answers, setAnswers] = React.useState<Record<number, string>>({});
@@ -105,7 +107,8 @@ export default function StyleQuizModal({
   const selectedPersona = STYLING_PERSONAS.find((p) => p.id === calculatedPersonaId)!;
 
   // Find products suggested by persona
-  const suggestedItems = PRODUCTS.filter((p) =>
+  const catalogSource = products && products.length > 0 ? products : PRODUCTS;
+  const suggestedItems = catalogSource.filter((p) =>
     selectedPersona.suggestedProducts.includes(p.id)
   );
 
@@ -419,7 +422,6 @@ export default function StyleQuizModal({
                       <h5 className="font-quicksand font-bold text-[11px] text-on-surface mt-2 truncate w-full">
                         {item.name}
                       </h5>
-                      <span className="text-[10px] font-bold text-primary-brand mt-0.5">${item.price}</span>
                     </div>
                   ))}
                 </div>

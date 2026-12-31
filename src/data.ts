@@ -2,84 +2,83 @@ import { Product, StylingPersona, QuizQuestion } from "./types";
 
 export const PRODUCTS: Product[] = [
   {
-    "id": "rose-stripe-two-piece-set",
-    "name": "Rose & Stripe Off-Shoulder Set",
-    "price": 24,
-    "category": "toddler",
-    "imageUrl": "https://d22d06tte8psea.cloudfront.net/contributors/74c3a21a-d4d8-4f7b-88f9-c381b54be13d.jpg",
-    "description": "Adorable two-piece set featuring a black and white striped off-the-shoulder top with a bold rose print, paired with matching black bloomers featuring a cute bow detail.",
-    "colors": ["Black/White"],
-    "sizes": ["12-18m", "18-24m", "2T", "3T"],
-    "isOrganic": false
+    id: "rose-stripe-two-piece-set",
+    name: "Rose & Stripe Off-Shoulder Set",
+    price: 24,
+    category: "toddler",
+    imageUrl: "https://d22d06tte8psea.cloudfront.net/contributors/74c3a21a-d4d8-4f7b-88f9-c381b54be13d.jpg",
+    description: "Adorable two-piece set featuring a black and white striped off-the-shoulder top with a bold rose print, paired with matching black bloomers featuring a cute bow detail.",
+    colors: ["Black/White"],
+    sizes: ["12-18m", "18-24m", "2T", "3T"],
+    isOrganic: false
   },
   {
-    "id": "ribbed-tank-denim-skirt-set",
-    "name": "Ribbed Tank and Denim Skirt Set",
-    "price": 28,
-    "category": "toddler",
-    "imageUrl": "https://d22d06tte8psea.cloudfront.net/contributors/b2a80f2e-8bd8-48b1-9320-1f0592c864d5.jpg",
-    "description": "Casual and comfortable summer set including a soft, ribbed white tank top and a stylish blue denim wrap skirt with ruffle trim along the hem.",
-    "colors": ["White/Denim"],
-    "sizes": ["12-18m", "18-24m", "2T", "3T", "4T"],
-    "isOrganic": false
+    id: "ribbed-tank-denim-skirt-set",
+    name: "Ribbed Tank and Denim Skirt Set",
+    price: 28,
+    category: "toddler",
+    imageUrl: "https://d22d06tte8psea.cloudfront.net/contributors/b2a80f2e-8bd8-48b1-9320-1f0592c864d5.jpg",
+    description: "Casual and comfortable summer set including a soft, ribbed white tank top and a stylish blue denim wrap skirt with ruffle trim along the hem.",
+    colors: ["White/Denim"],
+    sizes: ["12-18m", "18-24m", "2T", "3T", "4T"],
+    isOrganic: false
   },
   {
-    "id": "kids-affirmation-cards",
-    "name": "Kids Affirmation Cards Box Set",
-    "price": 18,
-    "category": "accessories",
-    "imageUrl": "https://d22d06tte8psea.cloudfront.net/contributors/ff82881f-1bd2-4155-b9fe-6174ba3d8d67.jpg",
-    "description": "A beautiful pink box set containing 30 positive and faith-based affirmation cards designed to build confidence, resilience, and self-esteem in young children.",
-    "colors": ["Pink"],
-    "sizes": ["One Size"],
-    "isOrganic": false
+    id: "kids-affirmation-cards",
+    name: "Kids Affirmation Cards Box Set",
+    price: 18,
+    category: "accessories",
+    imageUrl: "https://d22d06tte8psea.cloudfront.net/contributors/ff82881f-1bd2-4155-b9fe-6174ba3d8d67.jpg",
+    description: "A beautiful pink box set containing 30 positive and faith-based affirmation cards designed to build confidence, resilience, and self-esteem in young children.",
+    colors: ["Pink"],
+    sizes: ["One Size"],
+    isOrganic: false
   },
   {
-    "id": "floral-butterfly-sleeveless-dress",
-    "name": "Floral & Butterfly Sleeveless Dress",
-    "price": 22,
-    "category": "toddler",
-    "imageUrl": "https://d22d06tte8psea.cloudfront.net/contributors/c3b3a779-ef5a-454d-bde3-2d5404260d87.jpg",
-    "description": "Bright and cheerful sleeveless dress featuring a vibrant print of colorful butterflies and spring flowers on a soft white background.",
-    "colors": ["Multi"],
-    "sizes": ["12-18m", "18-24m", "2T", "3T", "4T"],
-    "isOrganic": false
+    id: "floral-butterfly-sleeveless-dress",
+    name: "Floral & Butterfly Sleeveless Dress",
+    price: 22,
+    category: "toddler",
+    imageUrl: "https://d22d06tte8psea.cloudfront.net/contributors/c3b3a779-ef5a-454d-bde3-2d5404260d87.jpg",
+    description: "Bright and cheerful sleeveless dress featuring a vibrant print of colorful butterflies and spring flowers on a soft white background.",
+    colors: ["Multi"],
+    sizes: ["12-18m", "18-24m", "2T", "3T", "4T"],
+    isOrganic: false
   },
   {
-    "id": "baby-distressed-denim-jacket",
-    "name": "Distressed Denim Baby Jacket",
-    "price": 32,
-    "category": "baby",
-    "imageUrl": "https://d22d06tte8psea.cloudfront.net/contributors/0a8baa08-e16e-462f-b0c9-12a20a0a98e9.jpg",
-    "description": "Classic blue denim jacket with trendy distressed details, dual chest pockets, and silver-tone button closures. A versatile layering piece for any tiny wardrobe.",
-    "colors": ["Medium Wash Denim"],
-    "sizes": ["6-9m", "9-12m", "12-18m", "18-24m", "2T"],
-    "isOrganic": true
+    id: "baby-distressed-denim-jacket",
+    name: "Distressed Denim Baby Jacket",
+    price: 32,
+    category: "baby",
+    imageUrl: "https://d22d06tte8psea.cloudfront.net/contributors/0a8baa08-e16e-462f-b0c9-12a20a0a98e9.jpg",
+    description: "Classic blue denim jacket with trendy distressed details, dual chest pockets, and silver-tone button closures. A versatile layering piece for any tiny wardrobe.",
+    colors: ["Medium Wash Denim"],
+    sizes: ["6-9m", "9-12m", "12-18m", "18-24m", "2T"],
+    isOrganic: true
   },
   {
-    "id": "bella-tulle-polka-dot-dress",
-    "name": "Bella Polka Dot Tulle Dress",
-    "price": 26,
-    "category": "toddler",
-    "imageUrl": "https://d22d06tte8psea.cloudfront.net/contributors/f613895d-2b32-4231-a129-4eeb07dcd613.jpg",
-    "description": "Navy blue dress featuring a cute character graphic named 'Bella' on the bodice, complete with flutter sleeves and a playful polka dot tulle skirt.",
-    "colors": ["Navy Blue"],
-    "sizes": ["12-18m", "18-24m", "2T", "3T", "4T"],
-    "isOrganic": false
+    id: "bella-tulle-polka-dot-dress",
+    name: "Bella Polka Dot Tulle Dress",
+    price: 26,
+    category: "toddler",
+    imageUrl: "https://d22d06tte8psea.cloudfront.net/contributors/f613895d-2b32-4231-a129-4eeb07dcd613.jpg",
+    description: "Navy blue dress featuring a cute character graphic named 'Bella' on the bodice, complete with flutter sleeves and a playful polka dot tulle skirt.",
+    colors: ["Navy Blue"],
+    sizes: ["12-18m", "18-24m", "2T", "3T", "4T"],
+    isOrganic: false
   },
   {
-    "id": "flower-strap-mary-janes",
-    "name": "Floral Strap Baby Mary Janes",
-    "price": 16,
-    "category": "baby",
-    "imageUrl": "https://d22d06tte8psea.cloudfront.net/contributors/fd7cc6ef-87df-491b-a292-8c236fb30d33.jpg",
-    "description": "Sweet white Mary Jane baby shoes featuring soft soles for early walkers and a delicate strap adorned with faux leather flowers and pearl centers.",
-    "colors": ["White"],
-    "sizes": ["0-3m", "3-6m", "6-12m", "12-18m"],
-    "isOrganic": false
+    id: "flower-strap-mary-janes",
+    name: "Floral Strap Baby Mary Janes",
+    price: 16,
+    category: "baby",
+    imageUrl: "https://d22d06tte8psea.cloudfront.net/contributors/fd7cc6ef-87df-491b-a292-8c236fb30d33.jpg",
+    description: "Sweet white Mary Jane baby shoes featuring soft soles for early walkers and a delicate strap adorned with faux leather flowers and pearl centers.",
+    colors: ["White"],
+    sizes: ["0-3m", "3-6m", "6-12m", "12-18m"],
+    isOrganic: false
   }
-]
-;
+];
 
 export const STYLING_PERSONAS: StylingPersona[] = [
   {
